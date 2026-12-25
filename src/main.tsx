@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import './index.css'
 import App from './App'
+import AccessGate from './components/AccessGate'
 import { I18nProvider } from './i18n'
 import { ThemeProvider } from './theme'
 import { VenueProvider } from './venueContext'
@@ -13,7 +14,9 @@ createRoot(document.getElementById('root')!).render(
       <I18nProvider>
         <ThemeProvider>
           <VenueProvider>
-            <App />
+            <AccessGate>
+              <App />
+            </AccessGate>
           </VenueProvider>
         </ThemeProvider>
       </I18nProvider>
