@@ -7,6 +7,9 @@ import AccessGate from './components/AccessGate'
 import { I18nProvider } from './i18n'
 import { ThemeProvider } from './theme'
 import { VenueProvider } from './venueContext'
+import { initNativeShell } from './lib/native'
+
+void initNativeShell('midnight')
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -24,7 +27,7 @@ createRoot(document.getElementById('root')!).render(
   </StrictMode>,
 )
 
-if ('serviceWorker' in navigator && import.meta.env.PROD) {
+if ('serviceWorker' in navigator && import.meta.env.PROD && window.location.protocol.startsWith('http')) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js').catch(() => undefined)
   })

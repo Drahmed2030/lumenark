@@ -1,5 +1,5 @@
 // LUMENARK offline shell: cache-first for same-origin GETs, network refresh in background.
-const CACHE = 'lumenark-v2'
+const CACHE = 'lumenark-shell'
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['/', '/favicon.svg', '/manifest.webmanifest'])).then(() => self.skipWaiting()))
 })

@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { useI18n } from '../i18n'
+import { isNativeApp } from '../lib/native'
 const useGateLang = () => { const { lang, setLang } = useI18n(); return { lang: lang as string, setLang: setLang as (l: 'en' | 'ar') => void } }
 
 /**
@@ -115,7 +116,7 @@ function GateEmblem() {
 
 export default function AccessGate({ children }: { children: ReactNode }) {
   const { lang, setLang } = useGateLang()
-  const [unlocked, setUnlocked] = useState<boolean>(readStored)
+  const [unlocked, setUnlocked] = useState<boolean>(() => isNativeApp() || readStored())
   const [code, setCode] = useState('')
   const [error, setError] = useState(false)
   const t = COPY[lang === 'ar' ? 'ar' : 'en']

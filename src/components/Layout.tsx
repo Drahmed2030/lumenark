@@ -6,7 +6,11 @@ import { useTheme } from '../theme'
 
 const links = [
   ['/', 'nav.home'],
+  ['/arenas', 'nav.arenas'],
+  ['/matchday', 'nav.matchday'],
+  ['/passport', 'nav.passport'],
   ['/play', 'nav.play'],
+  ['/pass', 'nav.pass'],
   ['/lobby', 'nav.lobby'],
   ['/studio', 'nav.studio'],
   ['/verify', 'nav.verify'],
@@ -18,20 +22,20 @@ export function Layout() {
   const { theme, toggle: toggleTheme } = useTheme()
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="no-print sticky top-0 z-30 backdrop-blur border-b border-brass bg-bg/80">
+      <header className="no-print sticky top-0 z-30 backdrop-blur border-b border-brass bg-bg/85">
         <div className="mx-auto max-w-6xl px-4 py-3 flex flex-wrap items-center gap-3">
           <Link to="/" className="flex items-center gap-2 me-auto" aria-label="LUMENARK">
             <Emblem size={36} />
             <span className="display text-xl gold font-bold">{t('brand.name')}</span>
           </Link>
-          <nav aria-label={t('nav.menu')} className="order-3 w-full md:order-none md:w-auto flex gap-1 overflow-x-auto">
+          <nav aria-label={t('nav.menu')} className="order-3 w-full md:order-none md:w-auto flex gap-1 overflow-x-auto pb-0.5">
             {links.map(([to, key]) => (
               <NavLink
                 key={to}
                 to={to}
                 end={to === '/'}
                 className={({ isActive }) =>
-                  `px-3 py-1.5 rounded-full text-sm whitespace-nowrap ${isActive ? 'bg-gold text-[var(--on-gold)] font-semibold' : 'muted hover:text-ink'}`
+                  `px-3 py-1.5 rounded-full text-sm whitespace-nowrap transition ${isActive ? 'bg-gold text-[var(--on-gold)] font-semibold' : 'muted hover:text-ink'}`
                 }
               >
                 {t(key)}

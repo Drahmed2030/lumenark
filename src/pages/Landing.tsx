@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Gamepad2, Map, ScanLine, ShieldCheck, Tv, Wand2, WifiOff, Percent, Users } from 'lucide-react'
+import { ArrowRight, Compass, Crown, Gamepad2, Map, Radio, ScanLine, ShieldCheck, Tv, Wand2, WifiOff, Percent, Users } from 'lucide-react'
 import { Emblem } from '../components/Emblem'
 import { useI18n } from '../i18n'
 
@@ -32,6 +32,22 @@ export default function Landing() {
           <Link to="/pricing" className="btn">{t('landing.ctaPricing')}</Link>
         </div>
         <p className="text-sm muted max-w-xl">{t('landing.demoNote')}</p>
+      </section>
+
+      <section aria-labelledby="matchday-showcase" className="py-6">
+        <div className="card relative overflow-hidden grid gap-5 md:grid-cols-2 items-center" style={{ borderColor: 'rgba(16,185,129,0.55)', background: 'linear-gradient(135deg, rgba(7,11,20,0.92) 0%, rgba(11,34,29,0.88) 100%)' }}>
+          <div className="grid gap-3">
+            <span className="chip w-fit" style={{ borderColor: 'rgba(16,185,129,0.6)', color: '#6EE7B7' }}>{t('landing.matchdayKicker')}</span>
+            <h2 id="matchday-showcase" className="text-2xl md:text-3xl font-bold leading-snug text-[#F8F5EE]">{t('landing.matchdayTitle')}</h2>
+            <p className="text-sm leading-relaxed text-[#CBD5E1]">{t('landing.matchdaySub')}</p>
+          </div>
+          <div className="grid gap-2.5 sm:grid-cols-2">
+            <Link to="/arenas" className="btn btn-gold justify-center text-sm"><Compass size={16} /> {t('landing.matchdayCta1')}</Link>
+            <Link to="/matchday" className="btn justify-center text-sm text-[#F8F5EE] border-[#10B981]/60"><Radio size={16} /> {t('landing.matchdayCta2')}</Link>
+            <Link to="/passport" className="btn justify-center text-sm text-[#F8F5EE]"><ShieldCheck size={16} /> {t('landing.matchdayCta3')}</Link>
+            <Link to="/pass" className="btn justify-center text-sm text-[#F5D68E]"><Crown size={16} /> {t('landing.matchdayCta4')}</Link>
+          </div>
+        </div>
       </section>
 
       <section aria-labelledby="pillars" className="py-8">
