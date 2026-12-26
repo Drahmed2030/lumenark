@@ -246,7 +246,7 @@ describe('Studio', () => {
     await user.click(screen.getByRole('button', { name: /Suggest a Trio/ }))
     expect(screen.getByText(/Perfect mix/)).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: /Generate venue key/ }))
-    expect(screen.getByTestId('key-fp').textContent).toMatch(/^[0-9A-F]{4}-/)
+    expect((await screen.findByTestId('key-fp')).textContent).toMatch(/^[0-9A-F]{4}-/)
   })
   it('renders a print poster with a real QR for every station', async () => {
     renderApp('/studio')
